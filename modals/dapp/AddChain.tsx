@@ -34,18 +34,14 @@ export default ({ themeColor, chain, approve, reject }: Props) => {
 
         <View style={styles.reviewItem}>
           <Text style={styles.reviewItemTitle}>{t('modal-dapp-add-new-network-chainid')}</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Image source={{ uri: chain.iconUrls?.[0] }} style={{ width: 19, height: 19, marginEnd: 4 }} />
-            <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
-              {Number(chain.chainId)}
-            </Text>
-          </View>
+          <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
+            {Number(chain.chainId)}
+          </Text>
         </View>
 
         <View style={styles.reviewItem}>
           <Text style={styles.reviewItemTitle}>{t('modal-dapp-add-new-network-currency')}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Image source={{ uri: chain.iconUrls?.[0] }} style={{ width: 19, height: 19, marginEnd: 4 }} />
             <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
               {chain.nativeCurrency?.symbol}
             </Text>
@@ -54,22 +50,16 @@ export default ({ themeColor, chain, approve, reject }: Props) => {
 
         <View style={styles.reviewItem}>
           <Text style={styles.reviewItemTitle}>RPC Url</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Image source={{ uri: chain.iconUrls?.[0] }} style={{ width: 19, height: 19, marginEnd: 4 }} />
-            <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
-              {chain.rpcUrls?.[0] || chain.rpcUrls?.toString()}
-            </Text>
-          </View>
+          <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
+            {chain.rpcUrls?.[0] || chain.rpcUrls?.toString()}
+          </Text>
         </View>
 
         <View style={{ ...styles.reviewItem, borderBottomWidth: 0 }}>
           <Text style={styles.reviewItemTitle}>{t('modal-dapp-add-new-network-explorer')}</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Image source={{ uri: chain.iconUrls?.[0] }} style={{ width: 19, height: 19, marginEnd: 4 }} />
-            <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
-              {chain.blockExplorerUrls?.[0]}
-            </Text>
-          </View>
+          <Text style={{ ...styles.reviewItemValue, maxWidth: 180 }} numberOfLines={1}>
+            {chain.blockExplorerUrls?.[0]}
+          </Text>
         </View>
       </View>
 
