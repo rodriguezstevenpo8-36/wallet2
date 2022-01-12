@@ -60,7 +60,7 @@ export default observer(({ navigation }: BottomTabScreenProps<{}, never>) => {
   const [pageMetadata, setPageMetadata] = useState<{ icon: string; title: string; desc?: string; origin: string }>();
   const [suggests, setSuggests] = useState<string[]>([]);
   const [webRiskLevel, setWebRiskLevel] = useState('');
-  const { ref: favsRef, open: openFavs } = useModalize();
+  const { ref: favsRef, open: openFavs, close: closeFavs } = useModalize();
 
   useEffect(() => {
     isSecureSite(webUrl)
@@ -162,7 +162,13 @@ export default observer(({ navigation }: BottomTabScreenProps<{}, never>) => {
 
   const renderItem = ({ item }: ListRenderItemInfo<Bookmark>) => {
     return (
-      <TouchableOpacity style={{ padding: 8 }} onPress={() => setUri(item.url)}>
+      <TouchableOpacity
+        style={{ padding: 8 }}
+        onPress={() => {
+          goTo(item.url);
+          closeFavs();
+        }}
+      >
         <View style={{ alignItems: 'center', justifyContent: 'center' }}>
           {item.icon ? (
             <CachedImage

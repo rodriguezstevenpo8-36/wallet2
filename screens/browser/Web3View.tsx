@@ -183,6 +183,7 @@ export default forwardRef(
           mediaPlaybackRequiresUserAction
           pullToRefreshEnabled
           allowsInlineMediaPlayback
+          allowsBackForwardNavigationGestures
           injectedJavaScriptBeforeContentLoaded={InjectInpageProvider}
         />
 
