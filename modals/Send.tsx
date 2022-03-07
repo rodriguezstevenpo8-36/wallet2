@@ -11,7 +11,6 @@ import Swiper from 'react-native-swiper';
 import Theme from '../viewmodels/settings/Theme';
 import { TokenTransferring } from '../viewmodels/transferring/TokenTransferring';
 import { observer } from 'mobx-react-lite';
-import { showMessage } from 'react-native-flash-message';
 import styles from './styles';
 
 interface Props {
@@ -42,35 +41,14 @@ export default observer(({ vm, onClose, erc681 }: Props) => {
   }, []);
 
   const sendTx = async (pin?: string) => {
-    const tx = vm.txRequest;
-    const { txHex, error } = await vm.wallet!.signTx({
-      accountIndex: vm.account.index,
-      tx,
-      pin,
-    });
+    const result = await vm.sendTx(pin);
 
-    if (!txHex || error) {
-      if (error) showMessage({ message: error, type: 'warning' });
-      return false;
+    if (result.success) {
+      setVerified(true);
+      setTimeout(() => onClose?.(), 1700);
     }
 
-    setVerified(true);
-    setTimeout(() => onClose?.(), 1700);
-
-    vm.wallet?.sendTx({
-      tx,
-      txHex,
-      readableInfo: {
-        type: 'transfer',
-        symbol: vm.token.symbol,
-        decimals: vm.token.decimals,
-        amountWei: vm.amountWei.toString(),
-        amount: Number(vm.amount).toLocaleString(undefined, { maximumFractionDigits: 7 }),
-        recipient: vm.to || vm.toAddress,
-      },
-    });
-
-    return true;
+    return result.success;
   };
 
   const onSendClick = async () => {
@@ -126,11 +104,7 @@ export default observer(({ vm, onClose, erc681 }: Props) => {
             biometricType={Authentication.biometricType}
           />
 
-          <Passpad
-            themeColor={vm.network.color}
-            onCodeEntered={(c) => sendTx(c)}
-            onCancel={() => swiper.current?.scrollTo(2)}
-          />
+          <Passpad themeColor={vm.network.color} onCodeEntered={sendTx} onCancel={() => swiper.current?.scrollTo(2)} />
         </Swiper>
       )}
     </SafeAreaProvider>
