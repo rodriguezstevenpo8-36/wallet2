@@ -1,25 +1,21 @@
-import Animated, { Easing, FadeInDown, FadeInUp } from 'react-native-reanimated';
-import { EvilIcons, Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useRef, useState } from 'react';
+import Animated, { FadeInUp } from 'react-native-reanimated';
+import React, { useRef, useState } from 'react';
 import { ScrollView, FlatList as SystemFlatList, Text, View } from 'react-native';
 
 import ConnectDevices from './ConnectDevices';
 import HowTo from './HowTo';
-import { KeyDistribution } from '../../../viewmodels/tss/KeyDistribution';
 import { ReactiveScreen } from '../../../utils/device';
+import { ShardsDistributor } from '../../../viewmodels/tss/ShardsDistributor';
 import Theme from '../../../viewmodels/settings/Theme';
 import { getScreenCornerRadius } from '../../../utils/ios';
 import i18n from '../../../i18n';
 import { observer } from 'mobx-react-lite';
-import { randomBytes } from 'crypto';
-import { utils } from 'ethers';
 
 const { FlatList } = Animated;
 
-export default observer(({ vm }: { vm: KeyDistribution }) => {
+export default observer(({ vm }: { vm: ShardsDistributor }) => {
   const { t } = i18n;
-  const { backgroundColor, foregroundColor, textColor, appColor } = Theme;
-  // const [vm] = useState<KeyDistribution>(new KeyDistribution({ mnemonic: utils.entropyToMnemonic(randomBytes(16)) }));
+  const { backgroundColor, textColor } = Theme;
   const [borderRadius] = useState(getScreenCornerRadius());
   const [step, setStep] = useState(0);
   const titleList = useRef<SystemFlatList>(null);
