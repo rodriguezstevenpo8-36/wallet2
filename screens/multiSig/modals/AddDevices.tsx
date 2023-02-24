@@ -102,8 +102,6 @@ export default observer(({ wallet, close, onCritical }: Props) => {
     <ModalRootContainer>
       <BackableScrollTitles
         titles={titles}
-        // backDisabled={vm.status !== ShardsDistributionStatus.ready || step <= 1}
-        // showBack={vm.status === ShardsDistributionStatus.ready && step > 1}
         currentIndex={step}
         iconColor={textColor}
         onBackPress={() => goTo(step - 1, true)}
