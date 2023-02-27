@@ -7,6 +7,7 @@ import Aggregation from '../../aggregator/Aggregation';
 import BackableScrollTitles from '../../../components/BackableScrollTitles';
 import Button from '../../components/Button';
 import DeviceInfo from '../../components/DeviceInfo';
+import Distribution from './Distribution';
 import { KeyRecoveryProvider } from '../../../../viewmodels/tss/KeyRecoveryProvider';
 import { KeyRecoveryRequestor } from '../../../../viewmodels/tss/KeyRecoveryRequestor';
 import ModalRootContainer from '../../../core/ModalRootContainer';
@@ -16,6 +17,7 @@ import Preparations from '../requestor/Preparations';
 import { ReactiveScreen } from '../../../../utils/device';
 import RecoveryAggregation from '../requestor/RecoveryAggregation';
 import ScrollTitles from '../../../components/ScrollTitles';
+import Selector from './Selector';
 import { Service } from 'react-native-zeroconf';
 import { ShardReceiver } from '../../../../viewmodels/tss/ShardReceiver';
 import Theme from '../../../../viewmodels/settings/Theme';
@@ -23,40 +25,32 @@ import i18n from '../../../../i18n';
 import { observer } from 'mobx-react-lite';
 
 interface Props {
-  vm: KeyRecoveryProvider;
   close: () => void;
   onCritical?: (critical: boolean) => void;
+  service: Service;
 }
 
-export default observer(({ close, onCritical, vm }: Props) => {
+export default observer(({ close, onCritical, service }: Props) => {
   const { t } = i18n;
-  const [selectedDevice, setSelectedDevice] = useState<PairedDevice>();
+
   const [step, setStep] = useState(0);
+  const [vm, setVM] = useState<KeyRecoveryProvider>();
+  const [selectedDevice, setSelectedDevice] = useState<PairedDevice>();
 
-  const titles = [t('multi-sig-modal-title-wallet-recovery'), t('multi-sig-modal-title-waiting-aggregation')];
+  const titles = [t('multi-sig-modal-title-wallet-recovery'), t('multi-sig-modal-title-key-distribution')];
 
-  const goTo = (step: number) => {
-    setStep(step);
+  const goTo = (device: PairedDevice) => {
+    setSelectedDevice(device);
+    setStep(1);
   };
 
-  useEffect(() => () => vm.dispose(), []);
-
-  const renderItem = ({ item }: { item: PairedDevice }) => {
-    return (
-      <TouchableOpacity onPress={() => setSelectedDevice(item)}>
-        <DeviceInfo info={item.deviceInfo} />
-      </TouchableOpacity>
-    );
-  };
+  useEffect(() => () => vm?.dispose(), []);
 
   return (
     <ModalRootContainer>
-      <BackableScrollTitles currentIndex={step} titles={titles} />
-
-      <View style={{ flex: 1, width: ReactiveScreen.width - 12, marginHorizontal: -16 }}>
-        <FlatList data={PairedDevices.devices} renderItem={renderItem} keyExtractor={(i) => i.id} />
-        <Button title={t('button-next')} />
-      </View>
+      <BackableScrollTitles currentIndex={step} titles={titles} style={{ marginBottom: 12 }} />
+      {step === 0 && <Selector onNext={goTo} />}
+      {step === 1 && <Distribution service={service} device={selectedDevice!} />}
     </ModalRootContainer>
   );
 });
