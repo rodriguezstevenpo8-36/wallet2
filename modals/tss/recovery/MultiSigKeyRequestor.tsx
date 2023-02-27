@@ -9,6 +9,7 @@ import { KeyRecoveryRequestor } from '../../../viewmodels/tss/KeyRecoveryRequest
 import ModalRootContainer from '../../core/ModalRootContainer';
 import Preparations from './Preparations';
 import { ReactiveScreen } from '../../../utils/device';
+import RecoveryAggregation from './RecoveryAggregation';
 import ScrollTitles from '../../components/ScrollTitles';
 import { Service } from 'react-native-zeroconf';
 import { ShardReceiver } from '../../../viewmodels/tss/ShardReceiver';
@@ -42,16 +43,7 @@ export default observer(({ close, onCritical, vm }: Props) => {
 
       <View style={{ flex: 1, width: ReactiveScreen.width - 12, marginHorizontal: -16 }}>
         {step === 0 && <Preparations onNext={() => goTo(1)} />}
-        {step === 1 && (
-          <Aggregation
-            aggregated={vm.aggregated}
-            device={vm.device}
-            received={vm.received}
-            threshold={vm.threshold}
-            onButtonPress={close}
-            buttonTitle={t('button-cancel')}
-          />
-        )}
+        {step === 1 && <RecoveryAggregation vm={vm} />}
       </View>
     </ModalRootContainer>
   );
